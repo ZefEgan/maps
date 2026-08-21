@@ -14,7 +14,6 @@
             background: #000;
         }
 
-        /* Container that clips off the top branding header */
         .storymap-container {
             position: relative;
             width: 100vw;
@@ -22,21 +21,19 @@
             overflow: hidden;
         }
 
-        /* Shifts iframe upward to conceal top logo and expands height */
         .storymap-container iframe {
             position: absolute;
-            top: -56px; /* Adjust by 1-2px if a thin line or sliver remains visible */
+            top: -65px; /* Increased offset to crop further down */
             left: 0;
             width: 100%;
-            height: calc(100% + 56px);
+            height: calc(100% + 65px); /* Matches the top offset */
             border: none;
         }
 
-        /* Adjusts top offset for smaller screens if mobile header height varies */
         @media (max-width: 768px) {
             .storymap-container iframe {
-                top: -48px;
-                height: calc(100% + 48px);
+                top: -58px;
+                height: calc(100% + 58px);
             }
         }
     </style>
