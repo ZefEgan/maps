@@ -1,5 +1,66 @@
-<iframe 
-    src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9?header=false" 
-    allowfullscreen 
-    allow="geolocation">
-</iframe>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArcGIS StoryMap Collection</title>
+    <style>
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            width: 100%;
+            overflow: hidden; 
+            background: #000;
+        }
+
+        /* Outer container */
+        .map-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Default state: Header cropped out */
+        .map-wrapper iframe {
+            position: absolute;
+            top: -56px;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 56px);
+            border: none;
+            transition: top 0.25s ease, height 0.25s ease;
+        }
+
+        /* Reveal state: When user hovers or moves mouse near top bar, 
+           restore full iframe height and position so StoryMap controls work */
+        .map-wrapper:hover iframe,
+        .map-wrapper:focus-within iframe {
+            top: 0;
+            height: 100%;
+        }
+
+        /* Hover indicator trigger bar at top of screen */
+        .top-reveal-zone {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            z-index: 9999;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="map-wrapper">
+        <div class="top-reveal-zone" title="Hover to reveal top navigation header"></div>
+        <iframe 
+            src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" 
+            allowfullscreen 
+            allow="geolocation">
+        </iframe>
+    </div>
+</body>
+</html>
