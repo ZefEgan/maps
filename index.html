@@ -21,7 +21,39 @@
             overflow: hidden;
         }
 
-        /* Base state: Header cropped out */
+        /* Top trigger strip that intercepts mouse hover */
+        .hover-strip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            z-index: 9999;
+            background: transparent;
+        }
+
+        /* Small visual pull-down tab indicator in the center top */
+        .tab-indicator {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.4);
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            z-index: 9999;
+            transition: background 0.2s ease, height 0.2s ease;
+            pointer-events: none;
+        }
+
+        .hover-strip:hover + .tab-indicator {
+            background: rgba(255, 255, 255, 0.8);
+            height: 8px;
+        }
+
+        /* Default iframe state: cropped */
         .map-wrapper iframe {
             position: absolute;
             top: -56px;
@@ -32,7 +64,7 @@
             transition: top 0.25s ease-in-out, height 0.25s ease-in-out;
         }
 
-        /* Class added dynamically when cursor is near top edge */
+        /* Revealed state: header slides down */
         .map-wrapper.show-header iframe {
             top: 0px;
             height: 100%;
@@ -42,6 +74,8 @@
 <body>
 
     <div class="map-wrapper" id="mapContainer">
+        <div class="hover-strip" id="hoverStrip"></div>
+        <div class="tab-indicator"></div>
         <iframe 
             src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" 
             allowfullscreen 
@@ -51,20 +85,25 @@
 
     <script>
         const container = document.getElementById('mapContainer');
-        const THRESHOLD_HIDE = 60; // Pixels from top where header reveals
+        const hoverStrip = document.getElementById('hoverStrip');
+        let hideTimeout;
 
-        // Track cursor position on parent window
-        document.addEventListener('mousemove', (e) => {
-            if (e.clientY <= THRESHOLD_HIDE) {
-                container.classList.add('show-header');
-            } else {
-                container.classList.remove('show-header');
-            }
+        // When mouse hits the top strip, reveal the header
+        hoverStrip.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            container.classList.add('show-header');
+            // Disable strip pointer events temporarily so user can click header elements below it
+            hoverStrip.style.pointerEvents = 'none';
         });
 
-        // Hide header when mouse leaves window entirely
-        document.addEventListener('mouseleave', () => {
-            container.classList.remove('show-header');
+        // Hide the header when mouse leaves the top region
+        document.addEventListener('mousemove', (e) => {
+            // If cursor moves below the top 65px (past the header area), hide it
+            if (e.clientY > 65) {
+                container.classList.remove('show-header');
+                // Re-enable trigger strip pointer events
+                hoverStrip.style.pointerEvents = 'auto';
+            }
         });
     </script>
 
