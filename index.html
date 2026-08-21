@@ -5,12 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ArcGIS StoryMap Collection</title>
     <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
-        iframe { border: none; }
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            width: 100%;
+            overflow: hidden; 
+        }
+
+        /* Container that masks out the top header */
+        .map-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; /* Clips the top bar */
+        }
+
+        /* Shift the iframe up and expand height to fill the bottom */
+        .map-wrapper iframe {
+            position: absolute;
+            top: -56px; /* Adjust if a thin sliver of the logo is still visible */
+            left: 0;
+            width: 100%;
+            height: calc(100% + 56px);
+            border: none;
+        }
+
+        /* Mobile adjustment in case the header height shrinks slightly on small screens */
+        @media (max-width: 768px) {
+            .map-wrapper iframe {
+                top: -48px;
+                height: calc(100% + 48px);
+            }
+        }
     </style>
 </head>
 <body>
-    <iframe src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" width="100%" height="100%" allowfullscreen allow="geolocation"></iframe>
+    <div class="map-wrapper">
+        <iframe 
+            src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" 
+            allowfullscreen 
+            allow="geolocation">
+        </iframe>
+    </div>
 </body>
 </html>
-`
