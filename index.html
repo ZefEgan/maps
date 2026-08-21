@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArcGIS StoryMap Collection</title>
+    <title>StoryMap View</title>
     <style>
         body, html { 
             margin: 0; 
@@ -11,119 +11,45 @@
             height: 100%; 
             width: 100%;
             overflow: hidden; 
-            background: #1a1a1a;
-            font-family: system-ui, -apple-system, sans-serif;
+            background: #000;
         }
 
-        /* Top control bar on your site */
-        .site-header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 40px;
-            background: #111;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 16px;
-            box-sizing: border-box;
-            z-index: 9999;
-            border-bottom: 1px solid #333;
-        }
-
-        .site-header .title {
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            color: #ccc;
-        }
-
-        .site-header button {
-            background: #2a2a2a;
-            color: #fff;
-            border: 1px solid #444;
-            padding: 4px 10px;
-            font-size: 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .site-header button:hover {
-            background: #3a3a3a;
-        }
-
-        /* Viewport for the StoryMap iframe */
-        .map-wrapper {
-            position: absolute;
-            top: 40px; /* Sits directly below your custom site header */
-            left: 0;
+        /* Container that clips off the top branding header */
+        .storymap-container {
+            position: relative;
             width: 100vw;
-            height: calc(100vh - 40px);
+            height: 100vh;
             overflow: hidden;
         }
 
-        .map-wrapper iframe {
+        /* Shifts iframe upward to conceal top logo and expands height */
+        .storymap-container iframe {
             position: absolute;
-            top: -56px; /* Cropped by default */
+            top: -56px; /* Adjust by 1-2px if a thin line or sliver remains visible */
             left: 0;
             width: 100%;
             height: calc(100% + 56px);
             border: none;
-            transition: top 0.25s ease, height 0.25s ease;
         }
 
-        /* Revealed state when user clicks 'Show Story Navigation' */
-        .map-wrapper.show-nav iframe {
-            top: 0px;
-            height: 100%;
+        /* Adjusts top offset for smaller screens if mobile header height varies */
+        @media (max-width: 768px) {
+            .storymap-container iframe {
+                top: -48px;
+                height: calc(100% + 48px);
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Custom Control Bar -->
-    <div class="site-header">
-        <span class="title">Maps & Collections</span>
-        <div>
-            <button onclick="toggleNav()" id="navBtn">Show Header / Controls</button>
-            <button onclick="reloadCollection()">Reset View</button>
-        </div>
-    </div>
-
-    <!-- StoryMap Embed Area -->
-    <div class="map-wrapper" id="wrapper">
+    <div class="storymap-container">
         <iframe 
-            id="storyFrame"
-            src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" 
+            src="https://storymaps.arcgis.com/stories/11fda437d19646ab804e8c74df0261a7" 
             allowfullscreen 
             allow="geolocation">
         </iframe>
     </div>
-
-    <script>
-        function toggleNav() {
-            const wrapper = document.getElementById('wrapper');
-            const btn = document.getElementById('navBtn');
-            const isShown = wrapper.classList.toggle('show-nav');
-            
-            btn.textContent = isShown ? "Hide Header" : "Show Header / Controls";
-        }
-
-        function reloadCollection() {
-            const iframe = document.getElementById('storyFrame');
-            const wrapper = document.getElementById('wrapper');
-            
-            // Reset iframe URL back to main collection root
-            iframe.src = iframe.src;
-            
-            // Crop header again for main view
-            wrapper.classList.remove('show-nav');
-            document.getElementById('navBtn').textContent = "Show Header / Controls";
-        }
-    </script>
 
 </body>
 </html>
