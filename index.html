@@ -14,7 +14,6 @@
             background: #000;
         }
 
-        /* Outer container */
         .map-wrapper {
             position: relative;
             width: 100vw;
@@ -22,7 +21,7 @@
             overflow: hidden;
         }
 
-        /* Default state: Header cropped out */
+        /* Base state: Header cropped out */
         .map-wrapper iframe {
             position: absolute;
             top: -56px;
@@ -30,37 +29,44 @@
             width: 100%;
             height: calc(100% + 56px);
             border: none;
-            transition: top 0.25s ease, height 0.25s ease;
+            transition: top 0.25s ease-in-out, height 0.25s ease-in-out;
         }
 
-        /* Reveal state: When user hovers or moves mouse near top bar, 
-           restore full iframe height and position so StoryMap controls work */
-        .map-wrapper:hover iframe,
-        .map-wrapper:focus-within iframe {
-            top: 0;
+        /* Class added dynamically when cursor is near top edge */
+        .map-wrapper.show-header iframe {
+            top: 0px;
             height: 100%;
-        }
-
-        /* Hover indicator trigger bar at top of screen */
-        .top-reveal-zone {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 12px;
-            z-index: 9999;
-            pointer-events: auto;
         }
     </style>
 </head>
 <body>
-    <div class="map-wrapper">
-        <div class="top-reveal-zone" title="Hover to reveal top navigation header"></div>
+
+    <div class="map-wrapper" id="mapContainer">
         <iframe 
             src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" 
             allowfullscreen 
             allow="geolocation">
         </iframe>
     </div>
+
+    <script>
+        const container = document.getElementById('mapContainer');
+        const THRESHOLD_HIDE = 60; // Pixels from top where header reveals
+
+        // Track cursor position on parent window
+        document.addEventListener('mousemove', (e) => {
+            if (e.clientY <= THRESHOLD_HIDE) {
+                container.classList.add('show-header');
+            } else {
+                container.classList.remove('show-header');
+            }
+        });
+
+        // Hide header when mouse leaves window entirely
+        document.addEventListener('mouseleave', () => {
+            container.classList.remove('show-header');
+        });
+    </script>
+
 </body>
 </html>
