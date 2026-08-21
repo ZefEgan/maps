@@ -1,45 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Map Viewer</title>
-  <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArcGIS StoryMap Collection</title>
+    <style>
+        /* Force body and html to occupy the full viewport without scrollbars */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            width: 100%;
+            overflow: hidden; 
+            background: #000;
+        }
 
-    /* Outer Wrapper filling screen */
-    .storymap-container {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden; /* Mask out header */
-    }
+        /* Full-screen outer wrapper that acts as the cropping viewport */
+        .storymap-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; /* Clips out the shifted header */
+        }
 
-    /* Shifted iframe */
-    .storymap-container iframe {
-      position: absolute;
-      top: -56px; /* Hides top bar */
-      left: 0;
-      width: 100%;
-      height: calc(100% + 56px);
-      border: 0;
-    }
-  </style>
+        /* Push iframe up by header height, then extend frame height to cover the bottom gap */
+        .storymap-container iframe {
+            position: absolute;
+            top: -56px; /* Adjust slightly (-50px to -60px) if a sliver remains */
+            left: 0;
+            width: 100%;
+            height: calc(100% + 56px);
+            border: none;
+        }
+
+        /* Fine-tune top offset for smaller screens if header height changes */
+        @media (max-width: 768px) {
+            .storymap-container iframe {
+                top: -48px;
+                height: calc(100% + 48px);
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="storymap-container">
-    <iframe 
-      src="YOUR_STORYMAP_URL_HERE" 
-      allow="geolocation" 
-      allowfullscreen>
-    </iframe>
-  </div>
+    <div class="storymap-container">
+        <iframe 
+            src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" 
+            allowfullscreen 
+            allow="geolocation">
+        </iframe>
+    </div>
 
 </body>
 </html>
