@@ -22,7 +22,7 @@
             overflow: hidden;
         }
 
-        /* Default state: Top header cropped out */
+        /* Default state: Header cropped out */
         .map-wrapper iframe {
             position: absolute;
             top: -56px;
@@ -30,37 +30,32 @@
             width: 100%;
             height: calc(100% + 56px);
             border: none;
-            transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: top 0.25s ease, height 0.25s ease;
         }
 
-        /* Invisible trigger zone overlaying top 60px of the screen */
-        .header-trigger {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 60px; /* Covers top header region */
-            z-index: 10;
-        }
-
-        /* Reveal header ONLY when hovering over the trigger area */
-        .header-trigger:hover ~ iframe,
-        .header-trigger:hover {
+        /* Reveal state: When user hovers or moves mouse near top bar, 
+           restore full iframe height and position so StoryMap controls work */
+        .map-wrapper:hover iframe,
+        .map-wrapper:focus-within iframe {
             top: 0;
             height: 100%;
         }
 
-        /* Keep header open while interacting directly with the revealed banner */
-        .map-wrapper iframe:hover {
-            /* Retains default position unless top edge triggered */
+        /* Hover indicator trigger bar at top of screen */
+        .top-reveal-zone {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            z-index: 9999;
+            pointer-events: auto;
         }
     </style>
 </head>
 <body>
     <div class="map-wrapper">
-        <!-- Hovering in this invisible top zone pulls the header into view -->
-        <div class="header-trigger"></div>
-        
+        <div class="top-reveal-zone" title="Hover to reveal top navigation header"></div>
         <iframe 
             src="https://storymaps.arcgis.com/collections/bcb1c1d51dd7487980c480158893e3e9" 
             allowfullscreen 
