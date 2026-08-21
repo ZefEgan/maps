@@ -23,17 +23,17 @@
 
         .storymap-container iframe {
             position: absolute;
-            top: -65px; /* Increased offset to crop further down */
+            top: -85px; /* Deep crop pushing well past the header area */
             left: 0;
             width: 100%;
-            height: calc(100% + 65px); /* Matches the top offset */
+            height: calc(100% + 85px);
             border: none;
         }
 
         @media (max-width: 768px) {
             .storymap-container iframe {
-                top: -58px;
-                height: calc(100% + 58px);
+                top: -75px;
+                height: calc(100% + 75px);
             }
         }
     </style>
