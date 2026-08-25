@@ -11,36 +11,56 @@
         <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
         <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
-        <style>
-        html, body {
-            background-color: transparent !important;
-        }
-        .ol-control > * {
-            background-color: #f8f8f8!important;
-            color: #444444!important;
-            border-radius: 0px;
-        }
-        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
-            color: #444444!important;
-        }
-        .search-layer-input-search {
-            background-color: #f8f8f8!important;
-        }
-        .ol-control > *:focus, .ol-control >*:hover {
-            background-color: rgba(248, 248, 248, 0.7)!important;
-        } 
-        .ol-control {
-            background-color: rgba(255,255,255,.4) !important;
-            padding: 2px !important;
-        } 
-        </style>
 
         <style>
+        /* Force container transparency */
         html, body, #map {
             width: 100%;
             height: 100%;
             padding: 0;
             margin: 0;
+            background-color: transparent !important;
+        }
+
+        /* Quartz-adapted semi-transparent UI Controls */
+        .ol-control {
+            background-color: rgba(20, 37, 54, 0.6) !important;
+            padding: 2px !important;
+            border-radius: 4px;
+            backdrop-filter: blur(4px);
+        }
+        .ol-control > * {
+            background-color: transparent !important;
+            color: #EAF3FA !important;
+            border-radius: 2px;
+        }
+        .ol-control > *:focus, .ol-control > *:hover {
+            background-color: rgba(76, 163, 217, 0.25) !important;
+        } 
+
+        /* Inputs & Placeholders */
+        .search-layer-input-search {
+            background-color: rgba(20, 37, 54, 0.8) !important;
+            color: #EAF3FA !important;
+            border: 1px solid #3A556E !important;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #CFDFEC !important;
+        }
+
+        /* QGIS2Web Popup Styling Adaptation */
+        .ol-popup {
+            background-color: rgba(10, 19, 28, 0.9) !important;
+            color: #EAF3FA !important;
+            border: 1px solid #3A556E !important;
+            backdrop-filter: blur(6px);
+            border-radius: 6px;
+        }
+        .ol-popup-closer {
+            color: #CFDFEC !important;
+        }
+        .ol-popup-closer:after {
+            content: "✖";
         }
         </style>
         <title></title>
