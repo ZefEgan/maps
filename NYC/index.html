@@ -13,13 +13,20 @@
         <link rel="stylesheet" href="./resources/qgis2web.css">
 
         <style>
-        /* Force container transparency */
-        html, body, #map {
+        /* Force transparency across all map layers, canvas, and qgis2web elements */
+        html, 
+        body, 
+        #map, 
+        .ol-viewport, 
+        .ol-unselectable, 
+        .ol-layer, 
+        canvas {
             width: 100%;
             height: 100%;
             padding: 0;
             margin: 0;
             background-color: transparent !important;
+            background: none !important;
         }
 
         /* Quartz-adapted semi-transparent UI Controls */
