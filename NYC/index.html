@@ -36,25 +36,55 @@
             outline: none !important;
         }
 
-        /* OpenLayers Control Styling */
-        .ol-control > * {
-            background-color: #f8f8f8 !important;
+        /* Hide the bottom-left qgis2web attribution bar */
+        .ol-attribution {
+            display: none !important;
+        }
+
+        /* Fully transparent OpenLayers controls & containers */
+        .ol-control,
+        #top-left-container .ol-control,
+        #bottom-left-container .ol-control,
+        #top-right-container .ol-control,
+        #bottom-right-container .ol-control,
+        .ol-zoom {
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        /* Transparent buttons with dark text */
+        .ol-control button,
+        .ol-zoom button {
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            outline: none !important;
             color: #444444 !important;
             border-radius: 0px;
         }
+
+        /* Remove hover and focus background boxes */
+        .ol-control button:hover,
+        .ol-control button:focus,
+        .ol-control > *:hover,
+        .ol-control > *:focus {
+            background: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+        /* Custom inputs styling (Geocoder & Layer Search) */
         .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
             color: #444444 !important;
         }
         .search-layer-input-search {
             background-color: #f8f8f8 !important;
         }
-        .ol-control > *:focus, .ol-control > *:hover {
-            background-color: rgba(248, 248, 248, 0.7) !important;
-        } 
-        .ol-control {
-            background-color: rgba(255,255,255,.4) !important;
-            padding: 2px !important;
-        } 
         </style>
         <title></title>
     </head>
