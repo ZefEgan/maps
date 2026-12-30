@@ -431,6 +431,139 @@
       border-radius: 2px;
     }
 
+    /* =========================================
+       4. Split Map Section (2/3 Map, 1/3 Text)
+       ========================================= */
+    .story-map-split {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-map-split--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .story-map-split--reverse .story-map-pane {
+      order: 2;
+    }
+
+    .story-map-split--reverse .story-map-text {
+      order: 1;
+    }
+
+    .story-map-pane {
+      position: sticky;
+      top: 2rem;
+    }
+
+    .map-container {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .map-container iframe {
+      display: block;
+      width: 100%;
+      height: min(76vh, 680px);
+      border: none;
+      border-radius: 8px;
+    }
+
+    .map-lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0.85rem;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .map-lock-overlay:hover {
+      background: rgba(10, 19, 28, 0.08);
+    }
+
+    .map-lock-badge {
+      font-family: "EB Garamond", serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #f0f7fc;
+      background: rgba(10, 19, 28, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 0.28rem 0.75rem;
+      border-radius: 3px;
+      border: 1px solid rgba(240, 247, 252, 0.22);
+      pointer-events: none;
+    }
+
+    .map-container.is-active .map-lock-overlay {
+      display: none;
+    }
+
+    .map-lock-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 3;
+      display: none;
+      font-family: "EB Garamond", serif;
+      font-size: 0.9rem;
+      color: #f0f7fc;
+      background: rgba(10, 19, 28, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(240, 247, 252, 0.28);
+      border-radius: 3px;
+      padding: 0.22rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .map-lock-btn:hover {
+      background: rgba(10, 19, 28, 0.92);
+    }
+
+    .map-container.is-active .map-lock-btn {
+      display: inline-block;
+    }
+
+    .story-map-caption {
+      margin-top: 0.65rem;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .story-map-text p {
+      margin: 0 0 1.25rem;
+    }
+
+    .story-map-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-map-text code {
+      font-family: "EB Garamond", serif;
+      font-size: 0.98em;
+      background: var(--surface);
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+    }
+
     /* Remove trailing border right before footer */
     main > section:last-child {
       border-bottom: none;
@@ -567,6 +700,26 @@
         padding: 2.5rem 1.5rem;
       }
 
+      .story-map-split,
+      .story-map-split--reverse {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2.5rem 1.5rem;
+      }
+
+      .story-map-split--reverse .story-map-pane,
+      .story-map-split--reverse .story-map-text {
+        order: initial;
+      }
+
+      .story-map-pane {
+        position: static;
+      }
+
+      .map-container iframe {
+        height: 420px;
+      }
+
       .lightbox {
         padding: 1.5rem 1rem;
       }
@@ -583,10 +736,10 @@
 
       <div class="nav-group">
         <nav class="site-nav" aria-label="Primary">
-          <a href="https://zefegan.com/about">About</a>
-          <a href="https://zefegan.com/writing">Writing</a>
-          <a href="https://zefegan.com/courses">Courses</a>
-          <a href="https://zefegan.com/contact">Contact</a>
+          <a href="https://zefegan.com/#about">About</a>
+          <a href="https://zefegan.com/#writing">Writing</a>
+          <a href="https://zefegan.com/#courses">Courses</a>
+          <a href="https://zefegan.com/#contact">Contact</a>
         </nav>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -694,6 +847,74 @@
         <figcaption>Fig. 3 — Caption for the third plate or photograph.</figcaption>
       </figure>
     </section>
+    <!-- 5. Split Map Section (2/3 Map left, 1/3 Text right) -->
+    <section class="story-map-split">
+      <div class="story-map-pane">
+        <div class="map-container" data-map-lock>
+          <div class="map-lock-overlay" role="button" tabindex="0" aria-label="Click to interact with map">
+            <span class="map-lock-badge">Click map to zoom &amp; pan</span>
+          </div>
+          <button class="map-lock-btn" type="button" aria-label="Lock map scrolling">Lock scroll</button>
+          <iframe
+            id="openlayers-map"
+            src="https://maps.zefegan.com/NYC/index.html"
+            width="100%"
+            height="500px"
+            style="border: none; border-radius: 8px;"
+            allowtransparency="true"
+            loading="lazy"
+            title="New York City OpenLayers map">
+          </iframe>
+        </div>
+        <div class="story-map-caption">Map — Interactive OpenLayers test embed (2/3 width on desktop).</div>
+      </div>
+
+      <div class="story-map-text">
+        <span class="story-step">05 / Map</span>
+        <h2>Map &amp; Notes (Right)</h2>
+        <p>
+          This split mode reserves two-thirds of the row for the embedded
+          OpenLayers map and one-third on the right for narrative notes.
+        </p>
+        <p>
+          On desktop, the map pane stays pinned with <code>position: sticky</code>
+          while you read through longer entries. On mobile (under 768px), it
+          stacks cleanly into a single column.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Split Map Section (1/3 Text left, 2/3 Map right) -->
+    <section class="story-map-split story-map-split--reverse">
+      <div class="story-map-pane">
+        <div class="map-container" data-map-lock>
+          <div class="map-lock-overlay" role="button" tabindex="0" aria-label="Click to interact with map">
+            <span class="map-lock-badge">Click map to zoom &amp; pan</span>
+          </div>
+          <button class="map-lock-btn" type="button" aria-label="Lock map scrolling">Lock scroll</button>
+          <iframe
+            id="openlayers-map-reverse"
+            src="https://maps.zefegan.com/NYC/index.html"
+            width="100%"
+            height="500px"
+            style="border: none; border-radius: 8px;"
+            allowtransparency="true"
+            loading="lazy"
+            title="New York City OpenLayers map">
+          </iframe>
+        </div>
+        <div class="story-map-caption">Map — Reversed split placing text on the left and map on the right.</div>
+      </div>
+
+      <div class="story-map-text">
+        <span class="story-step">06 / Map</span>
+        <h2>Notes &amp; Map (Left)</h2>
+        <p>
+          Add <code>story-map-split--reverse</code> to place the text column on
+          the left and the two-thirds map on the right.
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -745,6 +966,47 @@
 
     document.querySelectorAll(".step-box").forEach((box) => {
       observer.observe(box);
+    });
+
+
+    // Require a click on the map before wheel-zooming inside the iframe
+    const mapContainers = document.querySelectorAll("[data-map-lock]");
+
+    function deactivateAllMaps(exceptContainer = null) {
+      mapContainers.forEach((container) => {
+        if (container !== exceptContainer) {
+          container.classList.remove("is-active");
+        }
+      });
+    }
+
+    mapContainers.forEach((container) => {
+      const overlay = container.querySelector(".map-lock-overlay");
+      const lockBtn = container.querySelector(".map-lock-btn");
+
+      const activate = () => {
+        deactivateAllMaps(container);
+        container.classList.add("is-active");
+      };
+
+      overlay.addEventListener("click", activate);
+      overlay.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+
+      lockBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        container.classList.remove("is-active");
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-map-lock]")) {
+        deactivateAllMaps();
+      }
     });
 
     // Full-screen lightbox for side-by-side images
